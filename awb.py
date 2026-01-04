@@ -4,6 +4,7 @@ import cv2
 import numpy as np
 import json
 import sys
+from pathlib import Path
 
 LUM_MIN_THROAT = 10 / 255.0
 LUM_MAX_THROAT = 220 / 255.0
@@ -13,7 +14,8 @@ cv2.namedWindow('AWB Scatter')
 cv2.setWindowProperty('AWB Scatter', cv2.WND_PROP_TOPMOST, 1)
 
 # 加载 JSON 数据（全局加载一次）
-with open('results.json', 'r') as f:
+_awb_json_path = Path(__file__).with_name("awb.json")
+with open(_awb_json_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 calibration_results = data['calibration_results']
 
