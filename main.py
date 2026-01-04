@@ -2,9 +2,11 @@ import cv2
 import numpy as np
 
 import lsc
-import awb
-from awb import awb_analysis
+import awb_c
+from awb_c import awb_analysis
 
+# import awb
+# from awb import awb_analysis
 
 def gamma22(img01):
     # 简单gamma校正, 输入float范围[0,1]
@@ -32,9 +34,10 @@ def main():
     bgr = lsc.apply_lsc(bgr)
     bgr = np.clip(bgr, 0.0, 1.0)
 
-    # 6) AWB增益 + CCM颜色校正矩阵
-    k_b, k_r, ccm = awb_analysis(bgr)
-    print("gains: k_b =", float(k_b), "k_g =", 1.0, "k_r =", float(k_r))
+    # 6) AWB增益 + CCM颜色校正矩阵 + 色温
+    k_b, k_g, k_r, ccm, cct = awb_analysis(bgr)
+    print("gains: k_b =", float(k_b), "k_g =", float(k_g), "k_r =", float(k_r))
+    print("cct:", float(cct), "K")
     print("ccm:")
     for row in ccm:
         print([float(x) for x in row])

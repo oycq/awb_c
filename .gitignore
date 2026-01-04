@@ -1,1 +1,9 @@
-__pycache__
+__pycache__/
+*.pyc
+
+# cmake/msvc build outputs
+c/build/
+c/Release/
+c/Debug/
+Release/
+Debug/
