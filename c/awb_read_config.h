@@ -19,12 +19,12 @@ typedef struct awb_config_t {
 } awb_config_t;
 
 // 获取 awb 配置.
-// - 返回 1: 配置已成功加载, 并把内部配置指针写入 out_cfg(如果 out_cfg != NULL).
-// - 返回 -1: 未初始化, out_cfg 不会被修改.
+// - 返回 0: 配置已成功加载, 并把内部配置指针写入 out_cfg(如果 out_cfg != NULL).
+// - 返回负数: 未初始化, out_cfg 不会被修改.
 int get_awb_config(const awb_config_t** out_cfg);
 
 // 读取 awb.json 并写入内部静态配置.
-// 成功返回 1, 失败返回 -1. 成功时会打印配置内容.
+// 成功返回 0, 失败返回负数. 成功时会打印配置内容.
 int awb_read_config_json(const char* json_path);
 
 #endif // AWB_READ_CONFIG_H_

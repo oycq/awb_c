@@ -151,14 +151,22 @@ int awb_read_config_json(const char* json_path)
 
     g_cfg_state = 1;
     print_config(&g_cfg);
-    return 1;
+    return 0;
 }
 
 int get_awb_config(const awb_config_t** out_cfg)
 {
-    if (g_cfg_state != 1) return -1;
-    if (out_cfg) *out_cfg = &g_cfg;
-    return 1;
+    if (g_cfg_state != 1)
+    {
+        return -1;
+    }
+
+    if (out_cfg != NULL)
+    {
+        *out_cfg = &g_cfg;
+    }
+
+    return 0;
 }
 
 

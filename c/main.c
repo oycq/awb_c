@@ -16,10 +16,11 @@
 // Load json config and print config in awb_read_config.c.
 AWB_API int awb_load_json(const char* path)
 {
-    if (awb_read_config_json(path) != 1)
+    int rc = awb_read_config_json(path);
+    if (rc != 0)
     {
         printf("[awb] awb_load_json failed: %s\n", path ? path : "(null)");
-        return -3;
+        return rc;
     }
 
     // Reset runtime state after loading config.

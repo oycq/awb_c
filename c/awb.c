@@ -74,7 +74,7 @@ int awb_run(const float* bggr4_32x32, awb_result_t* result)
 
     // 配置未初始化时直接返回默认值.
     const awb_config_t* cfg = 0;
-    if (get_awb_config(&cfg) != 1 || !cfg)
+    if (get_awb_config(&cfg) != 0 || !cfg)
     {
         set_default_result(result);
         return 0;
